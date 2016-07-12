@@ -74,3 +74,18 @@ An Action begins with the keyword `Action` followed by the name of the construct
 
     Action flag_eligible_for_ART:
         "Flag patient for" "ART"
+
+###Recommendation
+
+A `Recommendation` specifies a particular recommendation within a guideline. The syntax for a `Recomendation` is given below:
+
+    Recommendation [Name]:
+        Conditions [Condition], ...
+        Actions [Action], ...
+
+A `Recommendation` begins with the Recommendation keyword followed by the name of the construct. A colon follows the name of the construct. After the colon, The `Conditions` keyword is specified and it is followed by comma separated names of Conditions. After the comma separated list of names of Conditions, the `Actions` keyword is specified and it is followed by a comma separated list of names of Actions. For example, the Recommendation for flagging HIV positive patients that are not on ART and have severe HIV disease as eligible for ART was specified as follows:
+
+    Recommendation ART_eligibility_in_patients_from_5_years_with_severe_HIV:
+	    Conditions not_on_ART, positive_rapid_HIV_test, advanced_to_severe_HIV,
+     		child_from_5_years 
+	    Actions flag_eligible_for_ART			
