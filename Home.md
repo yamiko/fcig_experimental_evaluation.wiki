@@ -47,4 +47,30 @@ This wiki page covers some of the features of FCIG, a DSL for modelling fine-gra
      		child_from_5_years 
 	    Actions flag_eligible_for_ART			
 	
+## FCIG CIG Structure
+A CIG in FCIG consists of three parts or types of language constructs namely: _Condition_, _Action_ and _Recommendation_. These language constructs form the top level structure of a CIG.
 
+###Condition
+
+A `Condition` specifies a how a particular decision variable and its related values are linked to depict a condition that can be used in particular guideline recommendation. The syntax for a `Condition` is given below:
+
+    Condition [Name]:
+        [Variable = STRING|Name] [Relator = >|>=|<|<=|=|is]
+        [Value = NUMBER|STRING|Name] [Unit = STRING|Name]
+
+A Condition construct begins with the `Condition` keyword followed by the name of the condition. A colon follows right after the name of the condition. After the colon, the `Decision Variable`, `Relator`, `Variable Value` and optional `Unit` for the `Condition` are specified in that order of sequence. For example, a `Condition` to depict age of a child or adult from 5 years from the example was specified as follows:
+
+    Condition child_from_5_years:
+        age >= 5 years
+
+###Action
+
+An `Action` specifies the recommended action to be taken when a set of conditions are met in particular guideline recommendation. The syntax for an `Action` is given below:
+
+    Action [Name]:
+        [Verb = STRING|Name] [Verb Complement = STRING|Name]
+
+An Action begins with the keyword `Action` followed by the name of the construct. A colon follows right after the name of the construct. Immediately following the colon, the `Action Verb` and `Verb Complement` for the `Action` are specified in that order of sequence. For example, an `Action` to flag patient as eligible for Antiretroviral therapy (ART) from the example was specified as follows:
+
+    Action flag_eligible_for_ART:
+        "Flag patient for" "ART"
